@@ -1,0 +1,41 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> sentinel-cyber-workspace@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ empty workspace is valid, fresh on every call and contains no fabricated records (2.076357ms)
+✔ complete versioned backup round-trips Unicode without normalizing user content (1.155806ms)
+✔ validation returns a deep copy rather than exposing mutable internal state (0.326022ms)
+✔ all 25 likelihood × impact cells use the exact product (0.17842ms)
+✔ risk score rejects zeros, negatives, fractions, strings, infinities and NaN (0.502219ms)
+✔ risk severity thresholds preserve 4/5, 9/10 and 15/16 boundaries (0.147714ms)
+✔ wrong format and unknown future schema versions are rejected (0.255226ms)
+✔ root and record unknown fields are rejected, including prototype-pollution keys (0.295427ms)
+✔ missing root keys and record fields are rejected (0.191049ms)
+✔ null, array, primitive and wrong collection shapes are rejected (1.021664ms)
+✔ revision must be a nonnegative safe integer (0.179121ms)
+✔ IDs must be bounded safe identifiers and unique across all record types (0.254905ms)
+✔ required names and titles reject whitespace while notes can be empty (0.205441ms)
+✔ field lengths and prohibited control characters are enforced (0.361816ms)
+✔ wrong field types and unrecognized enum values are rejected (0.232581ms)
+✔ calendar dates reject normalization, malformed values and missing incident dates (0.326072ms)
+✔ dangling asset references and required task risk references are rejected (0.772522ms)
+✔ collection limit and UTF-8 byte limit are enforced (13.577781ms)
+✔ invalid JSON, unsupported backups and malicious additions never alter existing in-memory data (0.436229ms)
+✔ malicious text is preserved as text data; rendering safety must be verified separately in browser (0.15887ms)
+✔ create, update and delete each record type with revision advancement and no input mutation (1.065439ms)
+✔ deleting an asset preserves associated risk and incident and clears only their asset reference (0.307455ms)
+✔ risk deletion with linked tasks is restricted without any data loss (0.255516ms)
+✔ reassigning a task permits deletion of its old risk (0.252642ms)
+✔ invalid edit, nonexistent edit/delete, ID substitution and duplicate create do not change original (0.468988ms)
+✔ all dashboard counts derive from current records and statuses with explicit due-date boundary (0.294034ms)
+✔ French and English dictionaries expose the same complete set of nonempty messages (2.639517ms)
+✔ a full 4,000-record workspace remains valid and backup-restorable at collection limits (23.805791ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 141.976095

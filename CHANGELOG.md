@@ -1,0 +1,9 @@
+# Notes de version
+
+## 1.0.0 — candidat du 28 novembre 2026
+
+Implémentation initiale : inventaire, registre de risques, incidents, actions correctives liées aux risques, dashboard calculé, recherche et pagination, sauvegarde JSON versionnée avec validation stricte, rapport HTML et impression, FR/EN, PWA locale hors ligne. Stockage non chiffré explicitement annoncé.
+
+État de validation et de publication : voir `evidence/` ; l'implémentation ne constitue pas à elle seule une recette réussie.
+
+Corrections après revue indépendante : cibles d'en-tête portées à 44 px, libellés du dock mobile portés à 12 px, champ impact correctement ciblé lors d'une erreur de score. Contrôles existants conservés.
