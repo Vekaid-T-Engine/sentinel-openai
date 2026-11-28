@@ -1,6 +1,6 @@
 {
   "tool": "SENTINEL independent static gate",
-  "date": "2026-11-28T15:55:01.070Z",
+  "date": "2026-11-28T22:43:09.797Z",
   "node": "v24.22.3",
   "status": "passed",
   "passed": 72,
@@ -354,7 +354,7 @@
     {
       "name": "Application transfer budget: total uncompressed ≤ 300,000 bytes",
       "status": "passed",
-      "detail": "72969 bytes"
+      "detail": "73421 bytes"
     },
     {
       "name": "Each JavaScript module ≤ 100,000 bytes",
@@ -368,7 +368,7 @@
     }
   ],
   "measurements": {
-    "totalUncompressedBytes": 72969,
+    "totalUncompressedBytes": 73421,
     "declaredContrastPairs": [
       {
         "name": "body",
@@ -422,9 +422,9 @@
       },
       {
         "file": "app.js",
-        "bytes": 24172,
-        "gzipBytes": 8215,
-        "sha256": "9dfe964c4d719732dd58feaaf70aab310caecf69ea55ae159890fd816b45c033"
+        "bytes": 24450,
+        "gzipBytes": 8208,
+        "sha256": "ebdc915267cfb281460a9ff7b9c026970d0085938bbc13f013cbe0a6801e93ef"
       },
       {
         "file": "i18n.js",
@@ -446,9 +446,9 @@
       },
       {
         "file": "model.js",
-        "bytes": 5310,
-        "gzipBytes": 1946,
-        "sha256": "5394589ffd24a38a69d602d0abb4a46c8f0d0788a7afe06cfcc73d3bc5fdbb68"
+        "bytes": 5484,
+        "gzipBytes": 2018,
+        "sha256": "fa27963f85caead3369e58d30139bb92da34786058b222e31c57d339f739c168"
       },
       {
         "file": "robots.txt",
@@ -472,7 +472,7 @@
         "file": "sw.js",
         "bytes": 1113,
         "gzipBytes": 573,
-        "sha256": "4b32e85a310bd9aaf36843da94cde3bd665dc19848708aa96b655c8ff9d60b99"
+        "sha256": "d44d248734f17adac59f1066da8dcd92a9f9557041ba9eb43e56d9769d346e3c"
       },
       {
         "file": "icons/icon-192.png",

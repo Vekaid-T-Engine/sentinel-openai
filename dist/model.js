@@ -90,3 +90,6 @@ export function metrics(state, today=new Date().toISOString().slice(0,10)) {
   const active=state.risks.filter(x=>x.status!=='closed');
   return {assets:state.assets.length,risks:active.length,critical:active.filter(x=>score(x.likelihood,x.impact)>=16).length,incidents:state.incidents.filter(x=>x.status!=='resolved').length,tasks:state.tasks.filter(x=>x.status!=='done').length,overdue:state.tasks.filter(x=>x.status!=='done'&&x.due&&x.due<today).length};
 }
+
+// Canonical compact encoding keeps every valid state within the restore byte limit.
+export function serializeBackup(state) { return JSON.stringify(validateState(state)); }

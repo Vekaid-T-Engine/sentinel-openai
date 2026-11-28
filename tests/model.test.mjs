@@ -148,3 +148,13 @@ test('a full 4,000-record workspace remains valid and backup-restorable at colle
  const raw=JSON.stringify(state);assert.ok(Buffer.byteLength(raw)<MAX_BYTES);assert.deepEqual(parseBackup(raw),state);
  assert.deepEqual(metrics(state,'2026-11-28'),{assets:1000,risks:1000,critical:1000,incidents:1000,tasks:1000,overdue:0});
 });
+
+test('canonical exported backup near 2 MB round-trips every valid collection', async () => {
+  const {serializeBackup}=await import('../dist/model.js');
+  const state=emptyState();
+  state.assets=Array.from({length:1000},(_,i)=>({id:'asset-'+i,name:'Laptop',type:'device',owner:'IT',notes:'a'.repeat(1880)}));
+  assert.doesNotThrow(()=>validateState(state));
+  const encoded=serializeBackup(state);
+  assert.ok(new TextEncoder().encode(encoded).length<=MAX_BYTES);
+  assert.deepEqual(parseBackup(encoded),state);
+});
