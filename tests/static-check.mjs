@@ -34,7 +34,7 @@ check('Visible keyboard focus styles exist',/:focus-visible|:focus\b/.test(css))
 check('Safe area insets handled',/safe-area-inset-/.test(css));
 // WCAG formula on declared foreground/background pairs; does not replace rendered-page audit.
 function luminance(hex){const rgb=hex.replace('#','').match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];}
-const contrastPairs=[['body','#173641','#f3f6f7'],['muted on white','#526b75','#ffffff'],['primary button','#ffffff','#173641'],['active navigation','#173625','#cff480'],['sidebar text','#d2e0e5','#112c37'],['onboarding copy','#49675c','#e4eee8'],['error','#99252d','#ffffff']];
+const contrastPairs=[['body','#173641','#f3f6f7'],['muted on white','#405963','#ffffff'],['primary button','#ffffff','#173641'],['active navigation','#173625','#cff480'],['sidebar text','#d2e0e5','#112c37'],['onboarding copy','#49675c','#e4eee8'],['error','#99252d','#ffffff']];
 const contrasts=contrastPairs.map(([name,fg,bg])=>{const a=luminance(fg),b=luminance(bg);return {name,foreground:fg,background:bg,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};});
 for(const pair of contrasts)check(`Declared text contrast ≥ 4.5: ${pair.name}`,pair.ratio>=4.5,pair.ratio.toFixed(2));
 const moduleFiles=files.filter(f=>f.endsWith('.js'));

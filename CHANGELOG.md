@@ -1,5 +1,14 @@
 # Notes de version
 
+## 1.0.3 — recette utilisateur
+
+- Focus du contenu adapté au clavier et au toucher.
+- Navigation mobile plus lisible, espacement réduit, cartes plus compactes.
+- Libellés et pluriels FR/EN harmonisés. Rapport imprimable avec aide PDF sur iPhone.
+- Navigations, formulaires, données persistantes et mise en page couverts par la recette navigateur.
+
+La 1.0.2 reste la référence officielle du challenge, au commit public `87b5ed9`.
+
 ## 1.0.2 — 29 novembre 2026
 
 - Préserve l'état IndexedDB si un import dépasse la limite après changement de révision.

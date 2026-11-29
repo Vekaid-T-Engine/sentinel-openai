@@ -1,5 +1,5 @@
 const scope = new URL(self.registration.scope);
-const cacheName = `sentinel-shell:${scope.pathname}:1.0.2-r2`;
+const cacheName = `sentinel-shell:${scope.pathname}:1.0.3`;
 const cachePrefix = cacheName.slice(0, cacheName.lastIndexOf(':') + 1);
 const files = [
   './', './index.html', './style.css', './app.js', './model.js',
