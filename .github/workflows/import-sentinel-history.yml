@@ -1,0 +1,38 @@
+name: Import SENTINEL original history
+
+on:
+  push:
+    branches: [main]
+    paths: [transfer/source.bundle]
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    if: github.repository == 'Vekaid-T-Engine/sentinel-openai'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Verify the original Git bundle
+        run: |
+          set -euo pipefail
+          echo '0e0f6089dcd1a0dd6918e9c43162caf8ffdeeafd4e31b0066962a5e06022c482  transfer/source.bundle' | sha256sum -c
+          git bundle verify transfer/source.bundle
+          git fetch transfer/source.bundle refs/heads/main:refs/heads/sentinel-original
+          test "$(git rev-parse sentinel-original)" = f3d045871e742b6418e905e2a84f75bbe3808d12
+      - name: Restore the project's Git ancestry
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge --allow-unrelated-histories --no-commit -s ours sentinel-original
+          git read-tree --reset -u sentinel-original
+          git checkout HEAD -- .github/workflows/import-sentinel-history.yml
+          git commit -m 'Import the original SENTINEL release and commit history'
+          git merge-base --is-ancestor f3d045871e742b6418e905e2a84f75bbe3808d12 HEAD
+          git diff --exit-code sentinel-original HEAD -- dist tests
+          git push origin HEAD:refs/heads/main
