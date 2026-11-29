@@ -1,0 +1,501 @@
+{
+  "tool": "SENTINEL independent static gate",
+  "date": "2026-11-28T22:43:09.797Z",
+  "node": "v24.22.3",
+  "status": "passed",
+  "passed": 72,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Required file: index.html",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Required file: app.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Required file: style.css",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Required file: i18n.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Required file: model.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Required file: storage.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Required file: sw.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Required file: manifest.webmanifest",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Semantic document and viewport",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Zoom is not disabled",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Title and description exist",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Main landmark exists",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Referrer policy minimizes disclosure",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Manifest is linked",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Content Security Policy is present",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "CSP scripts restricted to same origin",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "CSP blocks objects and base URL changes",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "CSP has no unsafe-inline or unsafe-eval",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "No inline HTML event handlers",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "No inline script content",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "No externally loaded scripts or styles",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Reduced motion preference handled",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Print stylesheet exists",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Visible keyboard focus styles exist",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Safe area insets handled",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Declared text contrast ≥ 4.5: body",
+      "status": "passed",
+      "detail": "11.79"
+    },
+    {
+      "name": "Declared text contrast ≥ 4.5: muted on white",
+      "status": "passed",
+      "detail": "5.65"
+    },
+    {
+      "name": "Declared text contrast ≥ 4.5: primary button",
+      "status": "passed",
+      "detail": "12.80"
+    },
+    {
+      "name": "Declared text contrast ≥ 4.5: active navigation",
+      "status": "passed",
+      "detail": "10.63"
+    },
+    {
+      "name": "Declared text contrast ≥ 4.5: sidebar text",
+      "status": "passed",
+      "detail": "10.79"
+    },
+    {
+      "name": "Declared text contrast ≥ 4.5: onboarding copy",
+      "status": "passed",
+      "detail": "5.24"
+    },
+    {
+      "name": "Declared text contrast ≥ 4.5: error",
+      "status": "passed",
+      "detail": "7.90"
+    },
+    {
+      "name": "JavaScript syntax: app.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "No eval/Function constructor/document.write: app.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "No HTML-string injection sinks: app.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Resolved import: app.js ./model.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Resolved import: app.js ./storage.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Resolved import: app.js ./i18n.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "JavaScript syntax: i18n.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "No eval/Function constructor/document.write: i18n.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "No HTML-string injection sinks: i18n.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "JavaScript syntax: model.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "No eval/Function constructor/document.write: model.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "No HTML-string injection sinks: model.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "JavaScript syntax: storage.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "No eval/Function constructor/document.write: storage.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "No HTML-string injection sinks: storage.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Resolved import: storage.js ./model.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "JavaScript syntax: sw.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "No eval/Function constructor/document.write: sw.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "No HTML-string injection sinks: sw.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Local HTML resource resolves: ./manifest.webmanifest",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Local HTML resource resolves: ./icons/icon-192.png",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Local HTML resource resolves: ./icons/icon-192.png",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Local HTML resource resolves: ./style.css",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Local HTML resource resolves: ./app.js",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Manifest parses as JSON",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Manifest application identity and standalone mode",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Manifest launch path and scope declared",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Manifest icon 192x192",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Icon resource ./icons/icon-192.png",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "PNG signature and actual dimensions 192x192",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Manifest icon 512x512",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Icon resource ./icons/icon-512.png",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "PNG signature and actual dimensions 512x512",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Service worker install, activate and fetch lifecycle implemented",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Service worker cache versioning declared",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "No obvious secret signatures in shipped text files",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Zero third-party runtime dependencies",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Application transfer budget: total uncompressed ≤ 300,000 bytes",
+      "status": "passed",
+      "detail": "73421 bytes"
+    },
+    {
+      "name": "Each JavaScript module ≤ 100,000 bytes",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "CSS budget ≤ 50,000 bytes",
+      "status": "passed",
+      "detail": ""
+    }
+  ],
+  "measurements": {
+    "totalUncompressedBytes": 73421,
+    "declaredContrastPairs": [
+      {
+        "name": "body",
+        "foreground": "#173641",
+        "background": "#f3f6f7",
+        "ratio": 11.787357183414052
+      },
+      {
+        "name": "muted on white",
+        "foreground": "#526b75",
+        "background": "#ffffff",
+        "ratio": 5.647109627930285
+      },
+      {
+        "name": "primary button",
+        "foreground": "#ffffff",
+        "background": "#173641",
+        "ratio": 12.801528240360287
+      },
+      {
+        "name": "active navigation",
+        "foreground": "#173625",
+        "background": "#cff480",
+        "ratio": 10.626678885070088
+      },
+      {
+        "name": "sidebar text",
+        "foreground": "#d2e0e5",
+        "background": "#112c37",
+        "ratio": 10.792953358024855
+      },
+      {
+        "name": "onboarding copy",
+        "foreground": "#49675c",
+        "background": "#e4eee8",
+        "ratio": 5.238068417899548
+      },
+      {
+        "name": "error",
+        "foreground": "#99252d",
+        "background": "#ffffff",
+        "ratio": 7.903709115696276
+      }
+    ],
+    "files": [
+      {
+        "file": "_headers",
+        "bytes": 379,
+        "gzipBytes": 228,
+        "sha256": "22ed17f5e6f579d4a2db207117bcddcc412e28c5b1974b93870d1ef5c456927a"
+      },
+      {
+        "file": "app.js",
+        "bytes": 24450,
+        "gzipBytes": 8208,
+        "sha256": "ebdc915267cfb281460a9ff7b9c026970d0085938bbc13f013cbe0a6801e93ef"
+      },
+      {
+        "file": "i18n.js",
+        "bytes": 14530,
+        "gzipBytes": 5701,
+        "sha256": "1646a3376310feef717b59cfe1879680ab8240d0074664bc0dcd15c4a4745211"
+      },
+      {
+        "file": "index.html",
+        "bytes": 1446,
+        "gzipBytes": 730,
+        "sha256": "e0bed875b02a1cf293601ce0527c18bb4c8f5f1fb27f49ec9a30568e0888b01d"
+      },
+      {
+        "file": "manifest.webmanifest",
+        "bytes": 556,
+        "gzipBytes": 311,
+        "sha256": "b4cfd5d22a024831b67654922cfda6449988a3f1b606543ceefca385b19acffd"
+      },
+      {
+        "file": "model.js",
+        "bytes": 5484,
+        "gzipBytes": 2018,
+        "sha256": "fa27963f85caead3369e58d30139bb92da34786058b222e31c57d339f739c168"
+      },
+      {
+        "file": "robots.txt",
+        "bytes": 26,
+        "gzipBytes": 46,
+        "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+      },
+      {
+        "file": "storage.js",
+        "bytes": 1939,
+        "gzipBytes": 695,
+        "sha256": "f7b7fa26ba8948e9ca53a01a6b43575366fedf9cb6d3713c1dc02e0c5e5451ce"
+      },
+      {
+        "file": "style.css",
+        "bytes": 15413,
+        "gzipBytes": 4450,
+        "sha256": "02ae2096201dc90756a5d8da19539ca31c9ee15b226b4222908da8413fde4197"
+      },
+      {
+        "file": "sw.js",
+        "bytes": 1113,
+        "gzipBytes": 573,
+        "sha256": "d44d248734f17adac59f1066da8dcd92a9f9557041ba9eb43e56d9769d346e3c"
+      },
+      {
+        "file": "icons/icon-192.png",
+        "bytes": 1195,
+        "gzipBytes": 1035,
+        "sha256": "0ad8f4bcd9dc9c78002ca6d265e5fb5ac2a99a01ef7430ec273f28119cfa7f1b"
+      },
+      {
+        "file": "icons/icon-512.png",
+        "bytes": 3445,
+        "gzipBytes": 2501,
+        "sha256": "b0ed2564cb2cfa01c6f4821fc3890aa65baac929f185d4a7728cb844505a07a2"
+      },
+      {
+        "file": "icons/maskable-512.png",
+        "bytes": 3445,
+        "gzipBytes": 2501,
+        "sha256": "b0ed2564cb2cfa01c6f4821fc3890aa65baac929f185d4a7728cb844505a07a2"
+      }
+    ]
+  },
+  "warnings": [
+    "Static checks are not a penetration test, browser accessibility audit, HTTP-header verification, or offline persistence test.",
+    "Header protections such as X-Content-Type-Options and frame-ancestors require separate observations of served responses."
+  ]
+}

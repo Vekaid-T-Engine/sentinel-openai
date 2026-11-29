@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-11-28T15:56:40.039082+00:00",
+  "scope": "http://127.0.0.1:4173/",
+  "method": "passive GET only",
+  "responses": [
+    {
+      "path": "",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "path": "app.js",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "path": "model.js",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "path": "storage.js",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "path": "i18n.js",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "path": "style.css",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "path": "sw.js",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "path": "icons/icon-192.png",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "path": "icons/icon-512.png",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "path": "robots.txt",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    }
+  ],
+  "warnings": [],
+  "pass": false
+}

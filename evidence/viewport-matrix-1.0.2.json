@@ -1,0 +1,252 @@
+{
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "result": "passed",
+  "count": 35,
+  "measurements": [
+    {
+      "route": "dashboard",
+      "viewport": 320,
+      "client": 305,
+      "scroll": 305,
+      "pass": true
+    },
+    {
+      "route": "dashboard",
+      "viewport": 390,
+      "client": 375,
+      "scroll": 375,
+      "pass": true
+    },
+    {
+      "route": "dashboard",
+      "viewport": 430,
+      "client": 415,
+      "scroll": 415,
+      "pass": true
+    },
+    {
+      "route": "dashboard",
+      "viewport": 768,
+      "client": 753,
+      "scroll": 753,
+      "pass": true
+    },
+    {
+      "route": "dashboard",
+      "viewport": 1440,
+      "client": 1425,
+      "scroll": 1425,
+      "pass": true
+    },
+    {
+      "route": "assets",
+      "viewport": 320,
+      "client": 320,
+      "scroll": 320,
+      "pass": true
+    },
+    {
+      "route": "assets",
+      "viewport": 390,
+      "client": 390,
+      "scroll": 390,
+      "pass": true
+    },
+    {
+      "route": "assets",
+      "viewport": 430,
+      "client": 430,
+      "scroll": 430,
+      "pass": true
+    },
+    {
+      "route": "assets",
+      "viewport": 768,
+      "client": 768,
+      "scroll": 768,
+      "pass": true
+    },
+    {
+      "route": "assets",
+      "viewport": 1440,
+      "client": 1440,
+      "scroll": 1440,
+      "pass": true
+    },
+    {
+      "route": "risks",
+      "viewport": 320,
+      "client": 320,
+      "scroll": 320,
+      "pass": true
+    },
+    {
+      "route": "risks",
+      "viewport": 390,
+      "client": 390,
+      "scroll": 390,
+      "pass": true
+    },
+    {
+      "route": "risks",
+      "viewport": 430,
+      "client": 430,
+      "scroll": 430,
+      "pass": true
+    },
+    {
+      "route": "risks",
+      "viewport": 768,
+      "client": 768,
+      "scroll": 768,
+      "pass": true
+    },
+    {
+      "route": "risks",
+      "viewport": 1440,
+      "client": 1440,
+      "scroll": 1440,
+      "pass": true
+    },
+    {
+      "route": "incidents",
+      "viewport": 320,
+      "client": 320,
+      "scroll": 320,
+      "pass": true
+    },
+    {
+      "route": "incidents",
+      "viewport": 390,
+      "client": 390,
+      "scroll": 390,
+      "pass": true
+    },
+    {
+      "route": "incidents",
+      "viewport": 430,
+      "client": 430,
+      "scroll": 430,
+      "pass": true
+    },
+    {
+      "route": "incidents",
+      "viewport": 768,
+      "client": 768,
+      "scroll": 768,
+      "pass": true
+    },
+    {
+      "route": "incidents",
+      "viewport": 1440,
+      "client": 1440,
+      "scroll": 1440,
+      "pass": true
+    },
+    {
+      "route": "tasks",
+      "viewport": 320,
+      "client": 305,
+      "scroll": 305,
+      "pass": true
+    },
+    {
+      "route": "tasks",
+      "viewport": 390,
+      "client": 390,
+      "scroll": 390,
+      "pass": true
+    },
+    {
+      "route": "tasks",
+      "viewport": 430,
+      "client": 430,
+      "scroll": 430,
+      "pass": true
+    },
+    {
+      "route": "tasks",
+      "viewport": 768,
+      "client": 768,
+      "scroll": 768,
+      "pass": true
+    },
+    {
+      "route": "tasks",
+      "viewport": 1440,
+      "client": 1440,
+      "scroll": 1440,
+      "pass": true
+    },
+    {
+      "route": "report",
+      "viewport": 320,
+      "client": 305,
+      "scroll": 305,
+      "pass": true
+    },
+    {
+      "route": "report",
+      "viewport": 390,
+      "client": 375,
+      "scroll": 375,
+      "pass": true
+    },
+    {
+      "route": "report",
+      "viewport": 430,
+      "client": 415,
+      "scroll": 415,
+      "pass": true
+    },
+    {
+      "route": "report",
+      "viewport": 768,
+      "client": 753,
+      "scroll": 753,
+      "pass": true
+    },
+    {
+      "route": "report",
+      "viewport": 1440,
+      "client": 1425,
+      "scroll": 1425,
+      "pass": true
+    },
+    {
+      "route": "settings",
+      "viewport": 320,
+      "client": 305,
+      "scroll": 305,
+      "pass": true
+    },
+    {
+      "route": "settings",
+      "viewport": 390,
+      "client": 375,
+      "scroll": 375,
+      "pass": true
+    },
+    {
+      "route": "settings",
+      "viewport": 430,
+      "client": 415,
+      "scroll": 415,
+      "pass": true
+    },
+    {
+      "route": "settings",
+      "viewport": 768,
+      "client": 753,
+      "scroll": 753,
+      "pass": true
+    },
+    {
+      "route": "settings",
+      "viewport": 1440,
+      "client": 1425,
+      "scroll": 1425,
+      "pass": true
+    }
+  ]
+}
