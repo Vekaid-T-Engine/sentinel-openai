@@ -48,3 +48,9 @@ Chaque ligne ci-dessous correspond à une observation dans Chromium 156 sur Linu
 | Rapport | HTML téléchargé, 2 559 octets, données présentes, notes échappées, aucun élément script et règle d'impression présente. Voir report-1.0.2.html. |
 
 Coupure réseau complète, installation iOS physique, zoom à 200 %, contrôle par lecteur d'écran, aperçu papier natif, panne réelle de quota et CSS de réduction des mouvements en situation restent ouverts. Les contrôles statiques couvrent les règles de mouvement réduit, le manifeste, les icônes et les contrastes sélectionnés.
+
+## Vérification supplémentaire des dialogues de la 1.0.2
+
+Le 29 novembre, sur le shell du commit `56a7460310e027d68c512fa9b783c2affd859ced`, Chromium a ouvert les formulaires de création Actifs, Risques, Incidents et Actions aux largeurs 320 et 390 px. Les huit dialogues ont présenté un focus initial sur le premier champ. Chaque champ mesuré a un libellé et la référence à sa zone d'erreur. Les pages et dialogues ne débordaient pas horizontalement. Échap a fermé les huit dialogues. Les mesures sont dans narrow-dialogs-1.0.2.json. Le navigateur a perdu le focus d'un lien pendant une transition entre deux cadres de test. Le parcours restant a repris par le lien visible.
+
+Le nouveau workflow prépare la coupure réseau réelle dans un contexte Chromium de GitHub Actions. Le serveur CI sert les mêmes octets de l'application sous un chemin de projet. La vérification HTTP locale a confirmé six réponses 200 et le refus d'un chemin test non publié. La suite Playwright est contrôlée syntaxiquement et attend son exécution distante. La coupure complète reste non validée dans les preuves acquises.

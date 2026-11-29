@@ -51,4 +51,4 @@ Ne jamais déployer les données de test comme données initiales. Aucun échant
 
 ## Publication sur GitHub Pages
 
-Le workflow dans `.github/workflows/pages.yml` réserve la publication à une exécution manuelle sur `main` après réussite des tests. Voir [préparation, statut et vérifications de production](docs/GITHUB-PAGES.md) et [auto-évaluation](evidence/ASSESSMENT.md).
+Le workflow dans `.github/workflows/pages.yml` publie depuis `main` après réussite des tests du modèle, du contrôle statique et de la recette Chromium hors ligne. Voir [préparation, statut et vérifications de production](docs/GITHUB-PAGES.md) et [auto-évaluation](evidence/ASSESSMENT.md).

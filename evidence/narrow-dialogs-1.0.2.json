@@ -1,0 +1,313 @@
+{
+  "commit": "56a7460310e027d68c512fa9b783c2affd859ced",
+  "measurements": [
+    {
+      "width": 320,
+      "route": "assets",
+      "dialogScroll": 265,
+      "dialogWidth": 265,
+      "fields": [
+        {
+          "described": true,
+          "id": "field-name",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-type",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-owner",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-notes",
+          "labeled": true
+        }
+      ],
+      "focused": "field-name",
+      "pageScroll": 305,
+      "viewportClient": 305
+    },
+    {
+      "width": 320,
+      "route": "risks",
+      "dialogScroll": 250,
+      "dialogWidth": 250,
+      "fields": [
+        {
+          "described": true,
+          "id": "field-title",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-assetId",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-likelihood",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-impact",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-status",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-notes",
+          "labeled": true
+        }
+      ],
+      "focused": "field-title",
+      "pageScroll": 305,
+      "viewportClient": 305
+    },
+    {
+      "width": 320,
+      "route": "incidents",
+      "dialogScroll": 250,
+      "dialogWidth": 250,
+      "fields": [
+        {
+          "described": true,
+          "id": "field-title",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-assetId",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-severity",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-date",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-status",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-notes",
+          "labeled": true
+        }
+      ],
+      "focused": "field-title",
+      "pageScroll": 305,
+      "viewportClient": 305
+    },
+    {
+      "width": 320,
+      "route": "tasks",
+      "dialogScroll": 250,
+      "dialogWidth": 250,
+      "fields": [
+        {
+          "described": true,
+          "id": "field-title",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-riskId",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-owner",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-due",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-status",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-notes",
+          "labeled": true
+        }
+      ],
+      "focused": "field-title",
+      "pageScroll": 305,
+      "viewportClient": 305
+    },
+    {
+      "width": 390,
+      "route": "assets",
+      "dialogScroll": 335,
+      "dialogWidth": 335,
+      "fields": [
+        {
+          "described": true,
+          "id": "field-name",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-type",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-owner",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-notes",
+          "labeled": true
+        }
+      ],
+      "focused": "field-name",
+      "pageScroll": 375,
+      "viewportClient": 375
+    },
+    {
+      "width": 390,
+      "route": "risks",
+      "dialogScroll": 320,
+      "dialogWidth": 320,
+      "fields": [
+        {
+          "described": true,
+          "id": "field-title",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-assetId",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-likelihood",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-impact",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-status",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-notes",
+          "labeled": true
+        }
+      ],
+      "focused": "field-title",
+      "pageScroll": 375,
+      "viewportClient": 375
+    },
+    {
+      "width": 390,
+      "route": "incidents",
+      "dialogScroll": 320,
+      "dialogWidth": 320,
+      "fields": [
+        {
+          "described": true,
+          "id": "field-title",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-assetId",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-severity",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-date",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-status",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-notes",
+          "labeled": true
+        }
+      ],
+      "focused": "field-title",
+      "pageScroll": 375,
+      "viewportClient": 375
+    },
+    {
+      "width": 390,
+      "route": "tasks",
+      "dialogScroll": 320,
+      "dialogWidth": 320,
+      "fields": [
+        {
+          "described": true,
+          "id": "field-title",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-riskId",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-owner",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-due",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-status",
+          "labeled": true
+        },
+        {
+          "described": true,
+          "id": "field-notes",
+          "labeled": true
+        }
+      ],
+      "focused": "field-title",
+      "pageScroll": 375,
+      "viewportClient": 375
+    }
+  ]
+}

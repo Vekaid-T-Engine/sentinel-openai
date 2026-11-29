@@ -25,15 +25,43 @@ jobs:
           node-version: '24'
       - run: npm test
       - run: npm run check
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm install --prefix tests/browser --ignore-scripts --no-package-lock --no-audit --no-fund
+      - run: npm --prefix tests/browser test
+      - name: Retain browser test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinel-browser-proof
+          path: tests/browser/test-results
+          if-no-files-found: warn
+
+  package:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [checks, browser]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - name: Upload validated static shell
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    needs: checks
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: package
     runs-on: ubuntu-latest
     permissions:
       pages: write
