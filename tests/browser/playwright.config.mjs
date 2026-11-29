@@ -11,11 +11,18 @@ export default defineConfig({
   reporter: [['line'], ['json', { outputFile: 'test-results/results.json' }]],
   use: {
     baseURL: origin,
-    browserName: 'chromium',
     locale: 'fr-FR',
     serviceWorkers: 'allow',
     trace: 'retain-on-failure',
   },
+  projects: [
+    { name: 'chromium', use: { browserName: 'chromium' } },
+    {
+      name: 'webkit',
+      testMatch: '**/post-recette.spec.mjs',
+      use: { browserName: 'webkit' },
+    },
+  ],
   webServer: {
     command: 'node server.mjs',
     cwd: import.meta.dirname,

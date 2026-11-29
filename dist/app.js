@@ -18,13 +18,34 @@ function riskName(id){return state.risks.find(x=>x.id===id)?.title||t('missing')
 function badge(key){return el('span',{class:`badge ${['low','medium','high','critical'].includes(key)?key:''}`},t(key));}
 function isEmpty(){return collections.every(k=>state[k].length===0);}
 function dateToday(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-function route(){const next=location.hash.slice(1);view=[...collections,'dashboard','report','settings'].includes(next)?next:'dashboard';query='';filter='';page=1;render();document.querySelector('h1')?.focus();window.scrollTo(0,0);}
-window.addEventListener('hashchange',route);
+let keyboardInput=false;
+document.addEventListener('keydown',event=>{
+ if(!event.metaKey&&!event.ctrlKey&&!event.altKey)keyboardInput=true;
+},true);
+document.addEventListener('pointerdown',()=>{
+ keyboardInput=false;
+ const target=document.activeElement;
+ if(target?.matches('#main, #main h1, #records[tabindex]'))target.dataset.contextFocus='pointer';
+},true);
+function focusContext(target=document.querySelector('#main h1')){
+ if(!target)return;
+ target.dataset.contextFocus=keyboardInput?'keyboard':'pointer';
+ target.focus({preventScroll:true});
+}
+function route({focus=true}={}){
+ const next=location.hash.slice(1);
+ view=[...collections,'dashboard','report','settings'].includes(next)?next:'dashboard';
+ query='';filter='';page=1;
+ render();
+ if(focus)focusContext();
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',()=>route());
 document.querySelector('#skip').addEventListener('click',event=>{
  const main=document.getElementById('main');
  if(!main)return;
  event.preventDefault();
- main.focus();
+ focusContext(main);
  main.scrollIntoView({block:'start'});
 });
 function statusNode(){return el('div',{class:'connection',id:'connection'},el('span',{class:`dot ${navigator.onLine?'':'offline'}`}),t(navigator.onLine?'online':'offline'));}
@@ -41,14 +62,26 @@ function render(){
 function intro(root,title,description,action,eyebrow){root.append(el('div',{class:'intro'},el('div',{},eyebrow?el('p',{class:'eyebrow'},eyebrow):null,el('h1',{tabindex:'-1'},t(title)),el('p',{},t(description))),action));}
 function dashboard(root){
  intro(root,'overviewTitle','overviewIntro',button(t('newRisk'),()=>openEditor('risks'),'primary','plus'),t('overviewEyebrow'));
- const m=metrics(state,dateToday());const stats=el('div',{class:'stats'});for(const [label,value,foot]of [['trackedAssets',m.assets,t('assets')],['activeRisks',m.risks,`${m.critical} ${t('criticalCount')}`],['openIncidents',m.incidents,t('incidents')],['pendingTasks',m.tasks,`${m.overdue} ${t('overdue')}`]])stats.append(el('div',{class:'stat'},el('p',{class:'stat-label'},t(label)),el('p',{class:'stat-value'},value),el('p',{class:'stat-foot'},foot)));root.append(stats);
+ const m=metrics(state,dateToday());
+ const stats=el('div',{class:'stats'});
+ const metricsToShow=[
+  ['trackedAssets',m.assets],
+  ['activeRisks',m.risks,`${m.critical} ${t(m.critical===1?'criticalCountOne':'criticalCount')}`],
+  ['openIncidents',m.incidents],
+  ['pendingTasks',m.tasks,`${m.overdue} ${t('overdue')}`]
+ ];
+ for(const [label,value,detail] of metricsToShow){
+  stats.append(el('div',{class:'stat'},el('p',{class:'stat-label'},t(label)),
+   el('p',{class:'stat-value'},value),detail?el('p',{class:'stat-foot'},detail):null));
+ }
+ root.append(stats);
  const matrixPanel=el('section',{class:'panel'},el('div',{class:'panel-head'},el('div',{},el('h2',{},t('matrix')),el('p',{class:'subtle'},t('matrixHelp'))),badge('open')));
  const grid=el('div',{class:'matrix',role:'img','aria-label':`${t('matrix')}: ${m.risks} ${t('activeRisks')}. ${t('scaleHelp')}`});for(let l=5;l>=1;l--)for(let i=1;i<=5;i++){const count=state.risks.filter(r=>r.status!=='closed'&&r.likelihood===l&&r.impact===i).length;grid.append(el('div',{class:`cell ${level(l*i)} ${count?'has-count':''}`,title:`${t('likelihood')} ${l} × ${t('impact')} ${i}: ${count}`,'aria-hidden':'true'},count||'·'));}
  matrixPanel.append(el('div',{class:'map'},el('div',{class:'y-label'},t('probabilityAxis')),grid,el('div',{class:'x-label'},t('impactAxis'))),el('div',{class:'legend'},...['low','medium','high','critical'].map(k=>el('span',{},el('i',{class:k}),t(k)))));
  if(!m.risks)matrixPanel.append(el('p',{class:'subtle'},t('matrixEmpty')));else matrixPanel.append(link(t('loadMore'),'risks','text'));
  const priorities=el('section',{class:'panel'},el('div',{class:'panel-head'},el('h2',{},t('priorities')),el('span',{class:'badge'},`${m.tasks} ${t('tasks').toLowerCase()}`)));
  const rows=state.tasks.filter(x=>x.status!=='done').sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).slice(0,4);
- if(!rows.length)priorities.append(el('div',{class:'empty-priority'},icon('tasks'),el('h3',{},t('noPriority')),el('p',{},t('prioritiesEmpty')),button(t(state.risks.length?'add':'newRisk'),()=>openEditor(state.risks.length?'tasks':'risks'),'','plus')));
+ if(!rows.length)priorities.append(el('div',{class:'empty-priority'},icon('tasks'),el('h3',{},t('noPriority')),button(t(state.risks.length?'add':'newRisk'),()=>openEditor(state.risks.length?'tasks':'risks'),'','plus')));
  else for(const r of rows)priorities.append(el('div',{class:'priority'},el('a',{href:'#tasks'},r.title),el('p',{},`${riskName(r.riskId)} · ${r.due?formatDate(r.due):t(r.status)}`),r.due&&r.due<dateToday()?badge('overdue'):null));
  root.append(el('div',{class:'dashboard-grid'},matrixPanel,priorities));
  if(!state.assets.length)root.append(el('section',{class:'onboard'},el('div',{},el('h2',{},t('startTitle')),el('p',{},t('startText'))),button(t('newAsset'),()=>openEditor('assets'),'primary','plus')));
@@ -74,8 +107,8 @@ function drawRecords(target=document.querySelector('#records')){
  const edit=button(t('edit'),()=>openEditor(k,r),'');edit.setAttribute('aria-label',`${t('edit')} ${r.name||r.title}`);const del=button(t('delete'),()=>removeRecord(k,r),'text danger');del.setAttribute('aria-label',`${t('delete')} ${r.name||r.title}`);
  list.append(el('article',{class:'record'},el('div',{class:'record-main'},el('h2',{},r.name||r.title),meta,r.notes?el('p',{class:'record-notes'},r.notes):null),el('div',{class:'record-actions'},edit,del)));
  }
- target.append(el('p',{class:'subtle'},`${rows.length} ${t('results')}`),list);
- if(max>1){const prev=button(t('prev'),()=>{page--;drawRecords();target.setAttribute('tabindex','-1');target.focus();});prev.disabled=page===1;const next=button(t('next'),()=>{page++;drawRecords();target.setAttribute('tabindex','-1');target.focus();});next.disabled=page===max;target.append(el('div',{class:'pagination'},prev,el('span',{},`${t('page')} ${page} ${t('of')} ${max}`),next));}
+ target.append(el('p',{class:'subtle'},`${rows.length} ${t(rows.length===1?'resultOne':'results')}`),list);
+ if(max>1){const prev=button(t('prev'),()=>{page--;drawRecords();target.setAttribute('tabindex','-1');focusContext(target);});prev.disabled=page===1;const next=button(t('next'),()=>{page++;drawRecords();target.setAttribute('tabindex','-1');focusContext(target);});next.disabled=page===max;target.append(el('div',{class:'pagination'},prev,el('span',{},`${t('page')} ${page} ${t('of')} ${max}`),next));}
 }
 function choose(options,current,required=false){const s=el('select',{class:'control'});if(required)s.required=true;for(const [value,label]of options)s.append(el('option',{value},label));s.value=current;return s;}
 function openEditor(kind,record){
@@ -127,7 +160,7 @@ function openEditor(kind,record){
  editor.replaceChildren(el('div',{class:'dialog-inner'},el('div',{class:'dialog-head'},el('h2',{id:'editor-title'},`${t(record?'edit':'add')} · ${t(kind)}`),closeButton),form));
  editor.oncancel=event=>{if(saving)event.preventDefault();};
  editor.onclose=()=>{
-  if(trigger?.isConnected)trigger.focus();else document.querySelector('h1')?.focus();
+  if(trigger?.isConnected)trigger.focus();else focusContext();
   if(refreshOnClose||syncPending)void sync();
  };
  editor.showModal();controls[kind==='assets'?'name':'title'].focus();
@@ -135,17 +168,17 @@ function openEditor(kind,record){
 function ask(title,body,action=t('confirm')){return new Promise(resolve=>{let answer=false;confirmDialog.replaceChildren(el('div',{class:'dialog-inner'},el('h2',{id:'confirm-title'},title),el('p',{class:'confirm-body'},body),el('div',{class:'dialog-actions'},button(t('cancel'),()=>confirmDialog.close()),button(action,()=>{answer=true;confirmDialog.close();},'primary'))));confirmDialog.onclose=()=>resolve(answer);confirmDialog.showModal();confirmDialog.querySelector('button').focus();});}
 async function removeRecord(kind,r){if(kind==='risks'&&state.tasks.some(x=>x.riskId===r.id)){await ask(t('deleteBlocked'),t('linked'),t('close'));return;}
  const revision=state.revision;if(!await ask(t('deleteTitle'),`${r.name||r.title}. ${t('deleteText')} ${kind==='assets'?t('deleteAsset'):''}`,t('delete')))return;
- try{state=await commit(revision,{type:'delete',kind,id:r.id});render();document.querySelector('h1')?.focus();notify(t('deleted'));broadcast();}catch(e){notify(errorText(e));if(e.code==='conflict'){state=await loadState();render();}}}
+ try{state=await commit(revision,{type:'delete',kind,id:r.id});render();focusContext();notify(t('deleted'));broadcast();}catch(e){notify(errorText(e));if(e.code==='conflict'){state=await loadState();render();}}}
 function download(contents,type,name){const url=URL.createObjectURL(new Blob([contents],{type}));const a=el('a',{href:url,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
-async function exportBackup(){try{state=await loadState();}catch(e){notify(errorText(e));return;}download(serializeBackup(state),'application/json',`sentinel-backup-${dateToday()}.json`);try{localStorage.setItem('sentinel-exported',new Date().toISOString());}catch{}notify(t('exported'));if(view==='settings'){render();document.querySelector('h1')?.focus();}}
-async function restoreFile(file){if(!file)return;try{if(file.size>MAX_BYTES)throw {code:'size'};const candidate=parseBackup(await file.text());const revision=state.revision;const counts=collections.map(k=>`${candidate[k].length} ${t(k).toLowerCase()}`).join(' · ');if(!await ask(t('restoreTitle'),`${t('restoreText')} ${t('restoreCounts')}: ${counts}`))return;state=await commit(revision,{type:'restore',state:candidate});render();document.querySelector('h1')?.focus();notify(t('restored'));broadcast();}catch(e){notify(`${t('invalidBackup')} ${errorText(e)}`);}}
+async function exportBackup(){try{state=await loadState();}catch(e){notify(errorText(e));return;}download(serializeBackup(state),'application/json',`sentinel-backup-${dateToday()}.json`);try{localStorage.setItem('sentinel-exported',new Date().toISOString());}catch{}notify(t('exported'));if(view==='settings'){render();focusContext();}}
+async function restoreFile(file){if(!file)return;try{if(file.size>MAX_BYTES)throw {code:'size'};const candidate=parseBackup(await file.text());const revision=state.revision;const counts=collections.map(k=>`${candidate[k].length} ${t(k).toLowerCase()}`).join(' · ');if(!await ask(t('restoreTitle'),`${t('restoreText')} ${t('restoreCounts')}: ${counts}`))return;state=await commit(revision,{type:'restore',state:candidate});render();focusContext();notify(t('restored'));broadcast();}catch(e){notify(`${t('invalidBackup')} ${errorText(e)}`);}}
 function settings(root){intro(root,'backupTitle','backupIntro');const file=el('input',{type:'file',accept:'.json,application/json','aria-label':t('restore'),onChange:e=>{restoreFile(e.target.files[0]);e.target.value='';}});let last;try{last=localStorage.getItem('sentinel-exported');}catch{}
  root.append(el('div',{class:'panel-stack'},el('section',{class:'panel'},el('h2',{},t('settings')),el('p',{class:'subtle'},t('backupFormat')),el('div',{class:'notice'},t('backupReminder')),button(t('export'),exportBackup,'primary','settings'),el('label',{class:'button file-label'},file,t('restore')),el('p',{class:'subtle'},`${t('lastExport')}: ${last?formatDate(last):t('never')}`)),el('section',{class:'panel'},el('h2',{},t('installTitle')),el('p',{class:'subtle'},t('installText')),el('p',{class:'notice',id:'settings-offline'},t(offlineState))),el('section',{class:'panel'},el('h2',{},t('limitsTitle')),el('p',{class:'subtle'},t('limitsText')))));
 }
-function reportContent(){const m=metrics(state,dateToday());const paper=el('article',{class:'report-paper'},el('p',{class:'report-brand'},'SENTINEL'),el('h2',{},t('report')),el('p',{class:'subtle'},`${t('generated')} ${new Intl.DateTimeFormat(lang==='fr'?'fr-FR':'en-GB',{dateStyle:'long',timeStyle:'short'}).format(new Date())}`),el('p',{class:'subtle'},t('reportDisclaimer')),el('div',{class:'report-summary'},...['assets','risks','incidents','tasks'].map(k=>el('p',{},t(k),el('strong',{},state[k].length)))));
- for(const kind of collections){const section=el('section',{},el('h2',{},t(kind)));if(!state[kind].length)section.append(el('p',{class:'subtle'},t('noRecords')));else{const table=el('table',{},el('thead',{},el('tr',{},el('th',{scope:'col'},t(kind==='assets'?'name':'title')),el('th',{scope:'col'},t('status')),el('th',{scope:'col'},kind==='risks'?t('scoreLabel'):t(kind==='assets'?'owner':kind==='incidents'?'date':'due')))));const body=el('tbody');for(const r of state[kind])body.append(el('tr',{},el('td',{},r.name||r.title,r.assetId?el('p',{},assetName(r.assetId)):null,r.riskId?el('p',{},`${t('risk')}: ${riskName(r.riskId)}`):null,r.notes?el('p',{},r.notes):null),el('td',{},t(r.status||r.type),kind==='incidents'?el('p',{},t(r.severity)):null),el('td',{},kind==='risks'?`${r.likelihood} × ${r.impact} = ${score(r.likelihood,r.impact)}/25`:kind==='assets'?r.owner||'—':formatDate(r.date||r.due),kind==='tasks'?el('p',{},r.owner):null)));table.append(body);section.append(table);}paper.append(section);}return paper;}
+function reportContent(){const paper=el('article',{class:'report-paper'},el('p',{class:'report-brand'},'SENTINEL'),el('h2',{},t('report')),el('p',{class:'subtle'},`${t('generated')} ${new Intl.DateTimeFormat(lang==='fr'?'fr-FR':'en-GB',{dateStyle:'long',timeStyle:'short'}).format(new Date())}`),el('p',{class:'subtle'},t('reportDisclaimer')),el('div',{class:'report-summary'},...['assets','risks','incidents','tasks'].map(k=>el('p',{},t(k),el('strong',{},state[k].length)))));
+ for(const kind of collections){const section=el('section',{},el('h2',{},t(kind)));if(!state[kind].length)section.append(el('p',{class:'subtle'},t('noRecords')));else{const table=el('table',{},el('thead',{},el('tr',{},el('th',{scope:'col'},t(kind==='assets'?'name':'title')),el('th',{scope:'col'},t(kind==='assets'?'type':'status')),el('th',{scope:'col'},kind==='risks'?t('scoreLabel'):t(kind==='assets'?'owner':kind==='incidents'?'date':'due')))));const body=el('tbody');for(const r of state[kind])body.append(el('tr',{},el('td',{},r.name||r.title,r.assetId?el('p',{},assetName(r.assetId)):null,r.riskId?el('p',{},`${t('risk')}: ${riskName(r.riskId)}`):null,r.notes?el('p',{},r.notes):null),el('td',{},t(r.status||r.type),kind==='incidents'?el('p',{},t(r.severity)):null),el('td',{},kind==='risks'?`${r.likelihood} × ${r.impact} = ${score(r.likelihood,r.impact)}/25`:kind==='assets'?r.owner||'—':formatDate(r.date||r.due),kind==='tasks'?el('p',{},r.owner):null)));table.append(body);section.append(table);}paper.append(section);}return paper;}
 async function exportReport(){try{state=await loadState();}catch(e){notify(errorText(e));return;}const doc=document.implementation.createHTMLDocument(`SENTINEL — ${t('report')}`);doc.documentElement.lang=lang;doc.head.append(el('meta',{charset:'utf-8'}),el('meta',{name:'viewport',content:'width=device-width,initial-scale=1'}),el('meta',{'http-equiv':'Content-Security-Policy',content:"default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'"}));const style=el('style',{},'body{font:16px system-ui;line-height:1.5;max-width:1000px;margin:32px auto;padding:16px;color:#173641}table{border-collapse:collapse;width:100%;table-layout:fixed}td,th{border-bottom:1px solid #ccd6dd;padding:12px;text-align:left;overflow-wrap:anywhere;vertical-align:top}section{margin-top:32px}p{white-space:pre-wrap;overflow-wrap:anywhere}.report-summary{display:flex;gap:24px;flex-wrap:wrap}.report-summary strong{display:block}@media print{tr{break-inside:avoid}}');doc.head.append(style);doc.body.append(reportContent());download('<!doctype html>\n'+new XMLSerializer().serializeToString(doc),'text/html',`sentinel-report-${dateToday()}-${lang}.html`);}
-function report(root){intro(root,'reportTitle','reportIntro');root.append(el('div',{class:'report-actions'},button(t('print'),()=>window.print(),'primary','report'),button(t('downloadReport'),exportReport),button(t('export'),exportBackup)),reportContent());}
+function report(root){intro(root,'reportTitle','reportIntro');root.append(el('div',{class:'report-actions'},button(t('print'),()=>window.print(),'primary','report'),button(t('downloadReport'),exportReport),button(t('export'),exportBackup)),el('p',{class:'subtle print-help'},t('printHelp')),reportContent());}
 let channel,syncPending=false;
 try{channel=new BroadcastChannel('sentinel-updates');channel.onmessage=sync;}catch{}
 function broadcast(){channel?.postMessage('changed');}
@@ -160,7 +193,7 @@ async function sync(){
   const focused=document.activeElement;
   state=updated;
   render();
-  if(focused&&!focused.isConnected)document.querySelector('h1')?.focus();
+  if(focused&&!focused.isConnected)focusContext();
  }catch(e){notify(errorText(e));}
 }
 document.addEventListener('visibilitychange',sync);
@@ -189,5 +222,5 @@ async function prepareOffline(){
   watchInstallation();
  }catch{setOfflineStatus(controlsApp()?'offlineReady':'offlineError');}
 }
-async function start(){try{state=await loadState();route();void prepareOffline();}catch{app.replaceChildren(el('main',{class:'content'},el('h1',{},'SENTINEL'),el('p',{class:'error'},t('loadError')),button(t('retry'),start,'primary')));}}
+async function start(){try{state=await loadState();route({focus:false});void prepareOffline();}catch{app.replaceChildren(el('main',{class:'content'},el('h1',{},'SENTINEL'),el('p',{class:'error'},t('loadError')),button(t('retry'),start,'primary')));}}
 start();
