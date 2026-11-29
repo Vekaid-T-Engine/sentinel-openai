@@ -30,3 +30,21 @@ Capture desktop réelle : dashboard-desktop.jpg. Un premier appel capture fullPa
 ## Contrôles restant ouverts
 
 Hors ligne réel ; installation iPhone/Safari ; navigation clavier complète (lien d'évitement à vérifier) ; toutes vues aux cinq largeurs ; impression effective et mouvement réduit ; concurrence et erreur de stockage réelles ; en-têtes et validation du déploiement. Les résultats navigateur précédents précèdent le correctif final de sauvegarde : ce correctif a un test modèle réussi, pas une nouvelle recette navigateur complète.
+
+## Reprise sur bf0b3d0 et recette 1.0.2
+
+Chaque ligne ci-dessous correspond à une observation dans Chromium 156 sur Linux. Des données de recette préfixées TEST ont été utilisées sur une origine isolée.
+
+| Cas | Résultat observé |
+| --- | --- |
+| Création, modification, suppression à origine indisponible | Un actif créé et modifié en panne HTTP 503, puis supprimé. Rechargement réussi après chaque étape vérifiée. Voir OFFLINE-1.0.2.md. |
+| Suppressions des autres registres | Action et incident supprimés, puis risque sans action supprimé, chaque suppression persistante au rechargement. Les contrôles antérieurs de restriction et d'annulation restent conservés ci-dessus. |
+| Invalidité et focus | Titre composé d'espaces refusé. Attribut aria-invalid et focus sur le titre. Échap ferme le formulaire. Lien d'évitement sur Risques garde la route et focalise main. |
+| Bilingue | Passage EN → FR. Rechargement dans Risques, interface FR et contenu utilisateur conservé. |
+| Concurrence | Dans deux onglets, une modification en retard affiche le conflit, sans écraser l'écriture gagnante. Après fermeture du formulaire, valeur gagnante visible et focus sur le titre. |
+| Restauration | Export téléchargé de 875 octets, format sentinel v1. Import invalide refusé. Après trois suppressions, import du vrai export, confirmation, rechargement et nouvel export. Les quatre collections sont strictement égales. Révision passée de 15 à 19. |
+| Restauration à 2 Mo | IndexedDB réel dans une base de recette isolée. État à révision 9 inchangé après un import de 2 000 000 octets dont la nouvelle révision dépasserait la limite. Deux écritures concurrentes, un seul commit. Voir indexeddb-1.0.2.json. |
+| Vues mobiles et desktop | 35 mesures, sept destinations × cinq largeurs. Aucun défilement horizontal dans les états testés. Voir viewport-matrix-1.0.2.json. |
+| Rapport | HTML téléchargé, 2 559 octets, données présentes, notes échappées, aucun élément script et règle d'impression présente. Voir report-1.0.2.html. |
+
+Coupure réseau complète, installation iOS physique, zoom à 200 %, contrôle par lecteur d'écran, aperçu papier natif, panne réelle de quota et CSS de réduction des mouvements en situation restent ouverts. Les contrôles statiques couvrent les règles de mouvement réduit, le manifeste, les icônes et les contrastes sélectionnés.

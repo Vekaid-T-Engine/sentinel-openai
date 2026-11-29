@@ -151,3 +151,15 @@ Les contrôles d’accessibilité sur VoiceOver, Safari sur iPhone physique, ins
 L’analyse statique et un contrôle passif ne constituent ni un pentest ni une certification. Les métriques de laboratoire ne sont pas des Core Web Vitals terrain. Les résultats d’un autre projet et les déclarations d’un modèle ne peuvent pas remplacer des résultats exécutés sur SENTINEL.
 
 Cette matrice ne prétend pas intégrer les composants VEKAID cités par le PDF (ECHO +12, Second Brain, Quota Manager, routeur d’agents, pont Windows). Ils sont exclus quand ils n’appartiennent pas au produit demandé. Les principes pertinents de ces chapitres sont conservés et les raisons d’exclusion restent visibles.
+
+## Preuves ajoutées à la reprise 1.0.2
+
+Les pièces ci-dessous complètent la matrice sans transformer les exigences ouvertes en résultats réussis.
+
+| Domaine | Preuves |
+| --- | --- |
+| Fonctionnement, mobile, clavier, langues | [Recette Chromium](../evidence/BROWSER-VALIDATION.md), [35 mesures](../evidence/viewport-matrix-1.0.2.json) |
+| Hors ligne | [Diagnostic et recette d'origine indisponible](../evidence/OFFLINE-1.0.2.md), [sortie brute](../evidence/origin-outage-1.0.2.json) |
+| Sécurité et données | [Revue indépendante](../evidence/INDEPENDENT-REVIEW-1.0.2.md), [IndexedDB](../evidence/indexeddb-1.0.2.json), [contrôle passif](../evidence/passive-security-2026-11-29.json), [gate](../evidence/static-gate-1.0.2.json) |
+| Performance | [Six observations](../evidence/timing-1.0.2.json), [synthèse](../evidence/PERFORMANCE.md) |
+| Déploiement et barème | [État Pages](GITHUB-PAGES.md), [auto-évaluation sur 100](../evidence/ASSESSMENT.md) |

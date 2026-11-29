@@ -26,7 +26,11 @@ export async function commit(expectedRevision, operation) {
     req.onsuccess=()=>{try{
       const current=req.result===undefined?emptyState():validateState(req.result);
       if(current.revision!==expectedRevision)throw new ValidationError('conflict');
-      if(operation.type==='restore'){result=validateState(operation.state);result.revision=current.revision+1;}
+      if(operation.type==='restore'){
+        const restored=validateState(operation.state);
+        restored.revision=current.revision+1;
+        result=validateState(restored);
+      }
       else result=mutate(current,operation);
       store.put(result,'current');
     }catch(e){error=e;tx.abort();}};

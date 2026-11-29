@@ -1,0 +1,26 @@
+{
+  "sourceProbe": {
+    "test": "Controlled origin availability",
+    "originProbeStatus": 503,
+    "shellStatus": 503,
+    "shellBytes": 391,
+    "cacheNames": [
+      "sentinel-shell-1.0.2",
+      "sentinel-shell:/sentinel-timing-1/:1.0.2",
+      "sentinel-shell:/sentinel-timing-2/:1.0.2",
+      "sentinel-shell:/sentinel-timing-3/:1.0.2",
+      "sentinel-shell:/sentinel-openai/:1.0.2-r2",
+      "sentinel-shell:/:1.0.2-r2"
+    ],
+    "revisedWorkerAvailable": false,
+    "serviceWorkerController": "http://127.0.0.1:4173/sw.js",
+    "elapsedMs": 23,
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+  },
+  "afterReload": {
+    "offlineStatus": "Disponible hors ligne",
+    "record": "TEST — Poste accueil",
+    "release": "SENTINEL 1.0.2 · Espace indépendant",
+    "route": "Votre périmètre, clairement défini."
+  }
+}

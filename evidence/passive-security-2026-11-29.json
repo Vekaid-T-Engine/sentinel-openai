@@ -1,0 +1,88 @@
+{
+  "timestamp": "2026-11-29T01:00:43.284055+00:00",
+  "scope": "http://127.0.0.1:53527/",
+  "method": "passive GET only",
+  "responses": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 1446,
+      "content_type": "text/html"
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "bytes": 25729,
+      "content_type": "text/javascript"
+    },
+    {
+      "path": "model.js",
+      "status": 200,
+      "bytes": 5484,
+      "content_type": "text/javascript"
+    },
+    {
+      "path": "storage.js",
+      "status": 200,
+      "bytes": 2014,
+      "content_type": "text/javascript"
+    },
+    {
+      "path": "i18n.js",
+      "status": 200,
+      "bytes": 14530,
+      "content_type": "text/javascript"
+    },
+    {
+      "path": "style.css",
+      "status": 200,
+      "bytes": 15413,
+      "content_type": "text/css"
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "bytes": 1781,
+      "content_type": "text/javascript"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "status": 200,
+      "bytes": 556,
+      "content_type": "application/manifest+json"
+    },
+    {
+      "path": "icons/icon-192.png",
+      "status": 200,
+      "bytes": 1195,
+      "content_type": "image/png"
+    },
+    {
+      "path": "icons/icon-512.png",
+      "status": 200,
+      "bytes": 3445,
+      "content_type": "image/png"
+    },
+    {
+      "path": "robots.txt",
+      "status": 200,
+      "bytes": 26,
+      "content_type": "text/plain"
+    }
+  ],
+  "warnings": [
+    "Content-Security-Policy absent from local preview HTTP response; deployed headers require separate verification.",
+    "X-Content-Type-Options absent from local preview HTTP response; deployed headers require separate verification.",
+    "Referrer-Policy absent from local preview HTTP response; deployed headers require separate verification.",
+    "X-Frame-Options absent from local preview HTTP response; deployed headers require separate verification.",
+    "Permissions-Policy absent from local preview HTTP response; deployed headers require separate verification."
+  ],
+  "headers": {
+    "Content-Security-Policy": null,
+    "X-Content-Type-Options": null,
+    "Referrer-Policy": null,
+    "X-Frame-Options": null,
+    "Permissions-Policy": null
+  },
+  "pass": true
+}

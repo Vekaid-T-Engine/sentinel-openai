@@ -1,0 +1,57 @@
+{
+  "result": "measured",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "samples": [
+    {
+      "run": 1,
+      "cold": {
+        "route": "./sentinel-timing-1/#dashboard",
+        "observedAppReadyMs": 86,
+        "documentLoadMs": 59,
+        "documentTransferBytes": 1746,
+        "navigationWorkerStartMs": 7
+      },
+      "warm": {
+        "route": "./sentinel-timing-1/#dashboard",
+        "observedAppReadyMs": 55,
+        "documentLoadMs": 44,
+        "documentTransferBytes": 1746,
+        "navigationWorkerStartMs": 4
+      }
+    },
+    {
+      "run": 2,
+      "cold": {
+        "route": "./sentinel-timing-2/#dashboard",
+        "observedAppReadyMs": 54,
+        "documentLoadMs": 28,
+        "documentTransferBytes": 1746,
+        "navigationWorkerStartMs": 3
+      },
+      "warm": {
+        "route": "./sentinel-timing-2/#dashboard",
+        "observedAppReadyMs": 53,
+        "documentLoadMs": 31,
+        "documentTransferBytes": 1746,
+        "navigationWorkerStartMs": 4
+      }
+    },
+    {
+      "run": 3,
+      "cold": {
+        "route": "./sentinel-timing-3/#dashboard",
+        "observedAppReadyMs": 54,
+        "documentLoadMs": 28,
+        "documentTransferBytes": 1746,
+        "navigationWorkerStartMs": 3
+      },
+      "warm": {
+        "route": "./sentinel-timing-3/#dashboard",
+        "observedAppReadyMs": 54,
+        "documentLoadMs": 35,
+        "documentTransferBytes": 1746,
+        "navigationWorkerStartMs": 6
+      }
+    }
+  ]
+}

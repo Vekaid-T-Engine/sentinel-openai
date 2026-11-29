@@ -1,1 +1,1 @@
-{"name":"sentinel-cyber-workspace","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","check":"node tests/static-check.mjs"},"engines":{"node":">=20"}}
+{"name":"sentinel-cyber-workspace","version":"1.0.2","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","check":"node tests/static-check.mjs"},"engines":{"node":">=20"}}

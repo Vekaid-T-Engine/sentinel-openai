@@ -20,6 +20,13 @@ function isEmpty(){return collections.every(k=>state[k].length===0);}
 function dateToday(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function route(){const next=location.hash.slice(1);view=[...collections,'dashboard','report','settings'].includes(next)?next:'dashboard';query='';filter='';page=1;render();document.querySelector('h1')?.focus();window.scrollTo(0,0);}
 window.addEventListener('hashchange',route);
+document.querySelector('#skip').addEventListener('click',event=>{
+ const main=document.getElementById('main');
+ if(!main)return;
+ event.preventDefault();
+ main.focus();
+ main.scrollIntoView({block:'start'});
+});
 function statusNode(){return el('div',{class:'connection',id:'connection'},el('span',{class:`dot ${navigator.onLine?'':'offline'}`}),t(navigator.onLine?'online':'offline'));}
 function render(){
  document.documentElement.lang=lang;document.title=`SENTINEL — ${t(view)}`;document.querySelector('#skip').textContent=t('skip');
@@ -88,14 +95,42 @@ function openEditor(kind,record){
  if(kind==='tasks'){add('riskId',choose(state.risks.map(r=>[r.id,r.title]),values.riskId),true,true);text('owner',false,false);add('due',el('input',{class:'control',type:'date',value:values.due}),false);}
  if(kind!=='assets')add('status',choose((kind==='risks'?enums.riskStatus:kind==='incidents'?enums.incidentStatus:enums.taskStatus).map(v=>[v,t(v)]),values.status),true,true);
  text('notes');const save=el('button',{type:'submit',class:'button primary'},t('save'));
- const close=()=>editor.close();const cancel=button(t('cancel'),close);form.append(fields,error,el('div',{class:'dialog-actions'},cancel,save));
+ let saving=false,refreshOnClose=false;
+ const close=()=>{if(!saving)editor.close();};
+ const cancel=button(t('cancel'),close);
+ const closeButton=button(t('close'),close,'text','close');
+ function setSaving(value){
+  saving=value;
+  save.disabled=cancel.disabled=closeButton.disabled=value;
+  save.textContent=t(value?'saving':'save');
+ }
+ form.append(fields,error,el('div',{class:'dialog-actions'},cancel,save));
  form.addEventListener('submit',async e=>{e.preventDefault();error.textContent='';let invalid;
  for(const [key,c]of Object.entries(controls)){c.removeAttribute('aria-invalid');document.querySelector(`#error-${key}`).textContent='';if(!c.checkValidity()||(c.required&&!c.value.trim())){c.setAttribute('aria-invalid','true');document.querySelector(`#error-${key}`).textContent=t('invalidField');invalid??=c;}}
  if(invalid){invalid.focus();return;}
  const row={id:record?.id||crypto.randomUUID()};for(const[key,c]of Object.entries(controls))row[key]=['likelihood','impact'].includes(key)?Number(c.value):c.value.trim();
- save.disabled=true;cancel.disabled=true;save.textContent=t('saving');try{state=await commit(revision,{type:'save',kind,id:record?.id,record:row});editor.close();render();notify(t('saved'));broadcast();}catch(err){error.textContent=errorText(err);if(controls[err.field]){controls[err.field].setAttribute('aria-invalid','true');document.querySelector(`#error-${err.field}`).textContent=errorText(err);controls[err.field].focus();}if(err.code==='conflict')state=await loadState();}finally{save.disabled=false;cancel.disabled=false;save.textContent=t('save');}});
- editor.replaceChildren(el('div',{class:'dialog-inner'},el('div',{class:'dialog-head'},el('h2',{id:'editor-title'},`${t(record?'edit':'add')} · ${t(kind)}`),button(t('close'),close,'text','close')),form));
- editor.onclose=()=>{if(trigger?.isConnected)trigger.focus();else document.querySelector('h1')?.focus();};editor.showModal();controls[kind==='assets'?'name':'title'].focus();
+ if(saving)return;
+ setSaving(true);
+ try{
+  state=await commit(revision,{type:'save',kind,id:record?.id,record:row});
+  editor.close();render();notify(t('saved'));broadcast();
+ }catch(err){
+  error.textContent=errorText(err);
+  if(controls[err.field]){
+   controls[err.field].setAttribute('aria-invalid','true');
+   document.querySelector(`#error-${err.field}`).textContent=errorText(err);
+   controls[err.field].focus();
+  }
+  refreshOnClose=err.code==='conflict';
+ }finally{setSaving(false);}
+ });
+ editor.replaceChildren(el('div',{class:'dialog-inner'},el('div',{class:'dialog-head'},el('h2',{id:'editor-title'},`${t(record?'edit':'add')} · ${t(kind)}`),closeButton),form));
+ editor.oncancel=event=>{if(saving)event.preventDefault();};
+ editor.onclose=()=>{
+  if(trigger?.isConnected)trigger.focus();else document.querySelector('h1')?.focus();
+  if(refreshOnClose||syncPending)void sync();
+ };
+ editor.showModal();controls[kind==='assets'?'name':'title'].focus();
 }
 function ask(title,body,action=t('confirm')){return new Promise(resolve=>{let answer=false;confirmDialog.replaceChildren(el('div',{class:'dialog-inner'},el('h2',{id:'confirm-title'},title),el('p',{class:'confirm-body'},body),el('div',{class:'dialog-actions'},button(t('cancel'),()=>confirmDialog.close()),button(action,()=>{answer=true;confirmDialog.close();},'primary'))));confirmDialog.onclose=()=>resolve(answer);confirmDialog.showModal();confirmDialog.querySelector('button').focus();});}
 async function removeRecord(kind,r){if(kind==='risks'&&state.tasks.some(x=>x.riskId===r.id)){await ask(t('deleteBlocked'),t('linked'),t('close'));return;}
@@ -111,10 +146,48 @@ function reportContent(){const m=metrics(state,dateToday());const paper=el('arti
  for(const kind of collections){const section=el('section',{},el('h2',{},t(kind)));if(!state[kind].length)section.append(el('p',{class:'subtle'},t('noRecords')));else{const table=el('table',{},el('thead',{},el('tr',{},el('th',{scope:'col'},t(kind==='assets'?'name':'title')),el('th',{scope:'col'},t('status')),el('th',{scope:'col'},kind==='risks'?t('scoreLabel'):t(kind==='assets'?'owner':kind==='incidents'?'date':'due')))));const body=el('tbody');for(const r of state[kind])body.append(el('tr',{},el('td',{},r.name||r.title,r.assetId?el('p',{},assetName(r.assetId)):null,r.riskId?el('p',{},`${t('risk')}: ${riskName(r.riskId)}`):null,r.notes?el('p',{},r.notes):null),el('td',{},t(r.status||r.type),kind==='incidents'?el('p',{},t(r.severity)):null),el('td',{},kind==='risks'?`${r.likelihood} × ${r.impact} = ${score(r.likelihood,r.impact)}/25`:kind==='assets'?r.owner||'—':formatDate(r.date||r.due),kind==='tasks'?el('p',{},r.owner):null)));table.append(body);section.append(table);}paper.append(section);}return paper;}
 async function exportReport(){try{state=await loadState();}catch(e){notify(errorText(e));return;}const doc=document.implementation.createHTMLDocument(`SENTINEL — ${t('report')}`);doc.documentElement.lang=lang;doc.head.append(el('meta',{charset:'utf-8'}),el('meta',{name:'viewport',content:'width=device-width,initial-scale=1'}),el('meta',{'http-equiv':'Content-Security-Policy',content:"default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'"}));const style=el('style',{},'body{font:16px system-ui;line-height:1.5;max-width:1000px;margin:32px auto;padding:16px;color:#173641}table{border-collapse:collapse;width:100%;table-layout:fixed}td,th{border-bottom:1px solid #ccd6dd;padding:12px;text-align:left;overflow-wrap:anywhere;vertical-align:top}section{margin-top:32px}p{white-space:pre-wrap;overflow-wrap:anywhere}.report-summary{display:flex;gap:24px;flex-wrap:wrap}.report-summary strong{display:block}@media print{tr{break-inside:avoid}}');doc.head.append(style);doc.body.append(reportContent());download('<!doctype html>\n'+new XMLSerializer().serializeToString(doc),'text/html',`sentinel-report-${dateToday()}-${lang}.html`);}
 function report(root){intro(root,'reportTitle','reportIntro');root.append(el('div',{class:'report-actions'},button(t('print'),()=>window.print(),'primary','report'),button(t('downloadReport'),exportReport),button(t('export'),exportBackup)),reportContent());}
-let channel;try{channel=new BroadcastChannel('sentinel-updates');channel.onmessage=async()=>{if(editor.open||confirmDialog.open)return;try{state=await loadState();render();}catch(e){notify(errorText(e));}};}catch{}
+let channel,syncPending=false;
+try{channel=new BroadcastChannel('sentinel-updates');channel.onmessage=sync;}catch{}
 function broadcast(){channel?.postMessage('changed');}
-async function sync(){if(document.visibilityState==='visible'&&!editor.open&&!confirmDialog.open&&state){try{state=await loadState();render();}catch(e){notify(errorText(e));}}}document.addEventListener('visibilitychange',sync);
+async function sync(){
+ if(!state)return;
+ if(document.visibilityState!=='visible'||editor.open||confirmDialog.open){syncPending=true;return;}
+ try{
+  const updated=await loadState();
+  if(editor.open||confirmDialog.open){syncPending=true;return;}
+  syncPending=false;
+  if(updated.revision<=state.revision)return;
+  const focused=document.activeElement;
+  state=updated;
+  render();
+  if(focused&&!focused.isConnected)document.querySelector('h1')?.focus();
+ }catch(e){notify(errorText(e));}
+}
+document.addEventListener('visibilitychange',sync);
 function connectionChanged(){document.querySelector('#connection')?.replaceWith(statusNode());}window.addEventListener('online',connectionChanged);window.addEventListener('offline',connectionChanged);
 function setOfflineStatus(value){offlineState=value;for(const id of ['offline-status','settings-offline']){const n=document.getElementById(id);if(n)n.textContent=t(value);}}
-async function start(){try{state=await loadState();route();if('serviceWorker'in navigator){try{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;setOfflineStatus('offlineReady');}catch{setOfflineStatus('offlineError');}}else setOfflineStatus('offlineError');}catch{app.replaceChildren(el('main',{class:'content'},el('h1',{},'SENTINEL'),el('p',{class:'error'},t('loadError')),button(t('retry'),start,'primary')));}}
+async function prepareOffline(){
+ const workers=navigator.serviceWorker;
+ if(!workers){setOfflineStatus('offlineError');return;}
+ const workerUrl=new URL('./sw.js',location.href).href;
+ const controlsApp=()=>workers.controller?.scriptURL===workerUrl;
+ function updateStatus(){
+  setOfflineStatus(controlsApp()?'offlineReady':'offlinePreparing');
+ }
+ try{
+  const registration=await workers.register(workerUrl);
+  workers.addEventListener('controllerchange',updateStatus);
+  updateStatus();
+  function watchInstallation(){
+   const installing=registration.installing;
+   if(!installing)return;
+   installing.addEventListener('statechange',()=>{
+    if(installing.state==='redundant'&&!controlsApp())setOfflineStatus('offlineError');
+   });
+  }
+  registration.addEventListener('updatefound',watchInstallation);
+  watchInstallation();
+ }catch{setOfflineStatus(controlsApp()?'offlineReady':'offlineError');}
+}
+async function start(){try{state=await loadState();route();void prepareOffline();}catch{app.replaceChildren(el('main',{class:'content'},el('h1',{},'SENTINEL'),el('p',{class:'error'},t('loadError')),button(t('retry'),start,'primary')));}}
 start();

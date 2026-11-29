@@ -48,3 +48,7 @@ Sur iPhone : ouvrir dans Safari, Partager, Sur l'écran d'accueil. Attendre le s
 Modifier les fichiers canoniques dans `dist/`, incrémenter la version du cache `sw.js` quand le shell change, conserver l'origine et les clés IndexedDB. Tester sauvegarde/restauration avant migration du schéma. Tout schéma inconnu est refusé. Le rollback applicatif consiste à redéployer la version source précédente ; les données utilisateur sont locales et ne sont pas restaurées par ce rollback. Une migration future doit donc être rétrocompatible ou accompagnée d'une sauvegarde.
 
 Ne jamais déployer les données de test comme données initiales. Aucun échantillon n'est préchargé.
+
+## Publication sur GitHub Pages
+
+Le workflow dans `.github/workflows/pages.yml` réserve la publication à une exécution manuelle sur `main` après réussite des tests. Voir [préparation, statut et vérifications de production](docs/GITHUB-PAGES.md) et [auto-évaluation](evidence/ASSESSMENT.md).
